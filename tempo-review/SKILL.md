@@ -5,6 +5,9 @@ description: Help with Tempo's reviews — the week's three outcomes and its Fri
 
 # Reviews in Tempo
 
+> **Scope:** only the vault and perspective the user named — see **tempo-vault › Scope**. Never another
+> vault, and never another perspective's files, unless the user asks.
+
 Read **tempo-vault** first. Reviews are **read-only** for you: you read, sum up and suggest; the user
 writes their reflection in Tempo (`tempo://open?page=friday:2026-W48`).
 

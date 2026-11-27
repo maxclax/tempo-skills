@@ -5,6 +5,9 @@ description: Work with one day in a Tempo vault — read its three outcomes, wri
 
 # A day in Tempo
 
+> **Scope:** only the vault and perspective the user named — see **tempo-vault › Scope**. Never another
+> vault, and never another perspective's files, unless the user asks.
+
 A day lives in `days/YYYY-MM-DD.org` (or `.md`). Read **tempo-vault** first for the rules.
 
 ## What a day file looks like

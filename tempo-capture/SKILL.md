@@ -5,6 +5,9 @@ description: Add things to Tempo and open its pages through the app itself, with
 
 # Capturing and opening through Tempo
 
+> **Scope:** only the vault and perspective the user named — see **tempo-vault › Scope**. Never another
+> vault, and never another perspective's files, unless the user asks.
+
 Tempo answers `tempo://` links (and `triada-tempo://`, the same, for scripts). A link goes through the
 app, so the line it adds is written with the right stamp, format and place — **prefer a link to editing
 a file** whenever one fits.
@@ -48,7 +51,9 @@ One link per to-do. Several at once: open them one after another, then say in on
 | `find` | Find in the vault |
 | `files&file=<path under shelf/>` | One note on the Shelf |
 
-Add `&persp=<name>` to any link to switch to a perspective first (`tempo://open?page=today&persp=work`).
+Add `&persp=<name>` to any link to switch to a perspective first (`tempo://open?page=today&persp=work`)
+— only the perspective the user named. A link acts on the vault open in Tempo: if the user named another
+vault, tell them to open that one in Tempo first rather than sending the link.
 An unknown key is refused — never guess one.
 
 ## Focus

@@ -25,12 +25,31 @@ or look at the endings of the files in `days/`.
 | `drafts/*.<ext>` | Loose pages being written |
 | `shelf/` | The user's own notes — usually PARA folders (`1-Projects`, `2-Areas`, `3-Resources`, `4-Archive`) with Denote names. See the **tempo-shelf** skill |
 | `media/YYYY/` | Pictures and files the journal links to |
-| `_perspectives/<name>/` | The same layout again for one area of life (work, home …) |
+| `_perspectives/<name>/` | The same layout again for one area of life (work, home …) — read only when the user names it, see **Scope** |
 | `.tempo/` | The app's own settings and indexes. **Never read or write it**, except `config.json` to learn the format |
 
 Section headings inside the files are in the **user's language** (Ukrainian, German, Spanish, Russian
 or English). Never translate them and never invent one: find a section by reading the file Tempo
 wrote, or by its position (see the **tempo-day** skill).
+
+## Scope — one vault, one perspective
+
+A person may have several vaults (each its own folder with its own `.tempo/`), and a vault may hold
+**perspectives** — whole areas of life kept apart in `_perspectives/<name>/`, each with its own days,
+weeks, Inbox, drafts and Shelf.
+
+- **Work only in the vault the user named.** Never open, list, search or read another vault unless
+  the user asks for it by name in this conversation.
+- **Inside it, only the perspective the user named** — its `_perspectives/<name>/` folder and nothing
+  around it. Named none: the vault itself, its top folder — and **not** its `_perspectives/` folder.
+  Never read the vault's own pages while working in a perspective, or one perspective while working in
+  another, unless the user asks.
+- **Nothing named and more than one possible:** ask which vault — and which perspective, when it has
+  any — before reading anything.
+- A search stays inside the same scope: never search the whole drive, the home folder or all vaults to
+  find something.
+- Moving to another vault or perspective mid-conversation needs the user's words; say which one you are
+  in when you answer.
 
 ## Rules — keep them every time
 
