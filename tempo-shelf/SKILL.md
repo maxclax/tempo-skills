@@ -5,6 +5,9 @@ description: Work with the Shelf in a Tempo vault — the user's own notes under
 
 # The Shelf
 
+> **Scope:** only the vault and perspective the user named — see **tempo-vault › Scope**. Never another
+> vault, and never another perspective's files, unless the user asks.
+
 Read **tempo-vault** first. `shelf/` holds the user's own notes — Tempo's journal and outcomes live
 elsewhere. A note may be Org or Markdown whatever the vault's format; a note keeps its own.
 
