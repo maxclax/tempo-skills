@@ -12,6 +12,7 @@ breaking anything. Tempo sells no AI: you bring your own agent, your files stay 
 | [tempo-capture](tempo-capture/SKILL.md) | `tempo://` links: capture to the Inbox or today, open pages, focus |
 | [tempo-review](tempo-review/SKILL.md) | The week and the Friday Reflection, months and quarters (read-only) |
 | [tempo-shelf](tempo-shelf/SKILL.md) | Your notes: PARA, Denote names and heads, links |
+| [tempo-delegate](tempo-delegate/SKILL.md) | Work your Delegate to AI, Buy and Sell lists: the best price for what you want to buy (and watching it), a listing for what you sell — never buys or pays |
 
 ## Install
 
