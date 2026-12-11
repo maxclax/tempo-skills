@@ -13,6 +13,7 @@ breaking anything. Tempo sells no AI: you bring your own agent, your files stay 
 | [tempo-review](tempo-review/SKILL.md) | The week and the Friday Reflection, months and quarters (read-only) |
 | [tempo-shelf](tempo-shelf/SKILL.md) | Your notes: PARA, Denote names and heads, links |
 | [tempo-delegate](tempo-delegate/SKILL.md) | Work your Delegate to AI, Buy and Sell lists: the best price for what you want to buy (and watching it), a listing for what you sell — never buys or pays |
+| [tempo-snow-season](tempo-snow-season/SKILL.md) | Snow season: ski and snowboard days by your lift pass: where to go by sun, open lifts and drive, the season from opening to closing, every resort visited — never buys a pass or books |
 
 ## Install
 
@@ -24,3 +25,13 @@ agents, the folder their documentation names — and point the agent at your vau
 Nothing by themselves. Whatever an agent reads from your vault becomes part of that conversation with
 the agent's own model provider — read the provider's terms, and keep a vault you don't want read out of
 the agent's reach.
+
+## Writing a skill
+
+A skill here is shared with every Tempo user and runs in their vaults. There is **no private skill and no
+private folder**, and no private data in any skill: no real names, places, addresses, accounts, numbers,
+paths (`/Users/…`, iCloud folders), vault names or habits of one person. Examples are made up or public.
+A person's own facts stay in their agent's memory, never in a skill file.
+
+Before every commit, push or upload of a skill, check it for private or identifying data; a match stops
+it until the line is rewritten in general words.

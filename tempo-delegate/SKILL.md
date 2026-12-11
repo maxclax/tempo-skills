@@ -20,6 +20,7 @@ each step live on the Mac and the phone ("Done by AI").
 | Buy | `lists/…--buy.<ext>` | Research it — see **Buying** below |
 | Sell | `lists/…--sell.<ext>` | A listing and a price — see **Selling** below |
 | Any list of the person's own | `lists/…--<name>.<ext>` | What the list's name and description say |
+| A to-do in a note — a project's Tasks, a draft | the note's own file (`shelf/…`, `drafts/…`) | What its words and the notes under it say; marked as on a list (`TODO` → `DONE`, `working`, your name) |
 
 Ask the person which list when they don't say. Work only lines that are open and not already taken.
 
@@ -116,6 +117,13 @@ an address or any personal detail, or contact a seller. Links and facts only —
 For a line on Sell: a short, honest listing in the person's language (what it is, its state, why it's
 worth it), a fair price from comparable listings (say where you looked, with dates), the photos to take,
 and the places to post it — all as notes under the line. Never post, sell or contact anyone.
+
+## To check — the person looks it over
+
+A line you finish waits in Tempo under **To check** until the person has looked at it and marked it
+`checked` (a word in the stamp). **Never write `checked` yourself.** Leave a short note under the line
+saying what you did and what they should check, so they can confirm it fast. If they tick the box
+open again, the line is handed back to you: read their new notes and work it again.
 
 ## When you're done
 
