@@ -231,8 +231,8 @@ rewrite a file; never write the whole file back from an older copy (tempo-vault)
   (`open now X/Y`), the best resort with its lifts and piste km (best by piste %, or by lift %
   when its piste km is unknown), the resorts not visited yet, and the visit progress
   `[visited/total]`:
-  - Org: `** TODO Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G [1/4]`
-  - Markdown: `## [ ] Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G (1/4)`
+  - Org: `** TODO Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G, Resort H [1/4]`
+  - Markdown: `## [ ] Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G, Resort H (1/4)`
   - `open now` is not a visit count. Name the missing resorts so nobody has to guess which one is
     left; write `not visited: —` once all are visited.
 
@@ -242,7 +242,7 @@ rewrite a file; never write the whole file back from an older copy (tempo-vault)
   (or `lifts X/Y (P%) · pistes no data`).
 - Example of a region with its resorts (Org):
   ```org
-  ** TODO Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G [1/4]
+  ** TODO Region D · 130 km · open now 3/4 · best Resort E lifts 5/5 · pistes 20/22 km (91%) · not visited: Resort E, Resort G, Resort H [1/4]
   SCHEDULED: <YYYY-MM-DD Day>
   - Resorts [1/4] — visits are tracked per resort
     - [ ] Resort E · 125 km · lifts 5/5 · pistes 20/22 km (91%) · visits: 0
@@ -250,6 +250,8 @@ rewrite a file; never write the whole file back from an older copy (tempo-vault)
     - [X] Resort F · 130 km · lifts 9/12 · pistes 24/40 km (60%) · visits: 1
       - log: [2026-12-06 Sun] visited
     - [ ] Resort G · 140 km · lifts 0/6 · start 18.12 · visits: 0
+      - log:
+    - [ ] Resort H · 150 km · lifts 3/4 · pistes 8/10 km (80%) · visits: 0
       - log:
   ```
 
