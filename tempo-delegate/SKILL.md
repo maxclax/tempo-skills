@@ -82,6 +82,26 @@ In Markdown a note is `  > a note`, a step `  - [ ] a step`. Read every note and
 they say what is wanted. Tick steps as you do them. **Never rewrite the person's note** — add your own
 under the line, at the same indent.
 
+**Steps in order or in any order.** The person chooses it in Tempo, and the line carries the mark:
+
+```org
+* DELEGATED Make the trailer
+:PROPERTIES:
+:ORDERED: t
+:END:
+    - [x] Cut
+    - [ ] Colour
+    - [ ] Sound
+```
+
+In Markdown it is the word `ordered` in the line's stamp: `<!-- captured: 2026-12-16 · delegated · ordered -->`.
+
+- **With the mark**, the first open step is the next one. Never start or tick a later one before it is done.
+  Stuck on it: stop there, say why, and leave the line `working`.
+- On a note's heading, `:ORDERED: t` holds the same way for the to-dos right under that heading.
+- **Without the mark**, do the steps in whatever order suits; one you cannot do, leave open and say why.
+- Never add or take off the mark, and keep the drawer and every other word of the stamp as they are.
+
 ## Buying — research the best price
 
 For a line on Buy, or a delegated "find / buy …":
