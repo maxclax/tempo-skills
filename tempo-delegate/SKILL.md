@@ -98,7 +98,8 @@ In Markdown it is the word `ordered` in the line's stamp: `<!-- captured: 2026-1
 
 - **With the mark**, the first open step is the next one. Never start or tick a later one before it is done.
   Stuck on it: stop there, say why, and leave the line `working`.
-- On a note's heading, `:ORDERED: t` holds the same way for the to-dos right under that heading.
+- On a note's heading, `:ORDERED: t` holds the same way for the to-dos right under that heading; in a Markdown note
+  it is `<!-- ordered -->` at the heading's end.
 - **Without the mark**, do the steps in whatever order suits; one you cannot do, leave open and say why.
 - Never add or take off the mark, and keep the drawer and every other word of the stamp as they are.
 

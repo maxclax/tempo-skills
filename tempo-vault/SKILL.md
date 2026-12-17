@@ -95,7 +95,8 @@ weeks, Inbox, drafts and Shelf.
   (day → week → month → quarter → year). That chain is the heart of Tempo — follow it when asked "why".
 - Boxes indented under a line are its steps. They go **in order** when the line says so — `:ORDERED: t` in an Org
   heading's drawer, the word `ordered` in a Markdown line's `<!-- … -->` stamp: only the first open step is next, the
-  later ones wait. Without it, any order. On an Org note's heading it holds for the to-dos right under it.
+  later ones wait. Without it, any order. On a note's heading (Markdown: `<!-- ordered -->` at
+  its end) it holds for the to-dos right under it.
 - `#tag` words are tags. `name:: value` on a line under a journal entry is a measure Tempo charts.
 
 ## Where to go next
