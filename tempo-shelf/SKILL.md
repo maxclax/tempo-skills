@@ -60,6 +60,34 @@ Prefer `denote:` links: they survive a note's file changing its name or its form
 Search the Shelf (file names carry titles and tags) before opening notes. Open only the notes the
 question needs; quote the lines you rely on and name the files.
 
+## A to-do's day
+
+A to-do in a note can have a day: Tempo then shows it in the Agenda, and in Today on that day. It stays in
+its note.
+
+**Org mode** — only a heading with a keyword has a day, on the line right under it; a `- [ ]` is a step and
+has none:
+
+```org
+** TODO Call the bank
+SCHEDULED: <2026-12-17 Thu 09:30>
+```
+
+**Markdown** — a `- [ ]` line keeps its day in a comment at the very end of the line; the time is optional:
+
+```markdown
+- [ ] Call the bank <!-- due: 2026-12-17 09:30 -->
+- [ ] Water the plants <!-- due: 2026-12-17 · repeat: every week · done: 2026-12-10 -->
+```
+
+- Set, move or take off a day only when the user asks. No day: remove the `due` and `repeat` parts, and the
+  whole comment when nothing is left in it.
+- Parts are split by ` · `. Change only the one you mean and keep the others.
+- Ticking a Markdown line: `[x]`, the comment stays. One with `repeat:` is **not** ticked: leave it `[ ]`, move
+  `due` to its next date, and add today to `done:` (dates split by `, `).
+- An Org heading whose date repeats (`+1w`) is best ticked in Tempo or Emacs, which move the date and write
+  its log.
+
 ## Changing a note
 
 Only when the user asks, and only that note:
