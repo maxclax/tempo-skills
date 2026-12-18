@@ -1,19 +1,26 @@
 ---
 name: tempo-kindle
-description: Brings Kindle and Kindle Scribe reading and handwritten notes into a Tempo vault journal — highlights, typed notes, pen marks, and Scribe notebook pages, read directly over USB (recommended) or from a folder of exported files, only the items new since the last sync. Each item becomes an Org journal entry in days/YYYY-MM-DD.org on its own date, tagged #kindle, and every write is picked by the user from a dry-run list. Use when someone says "sync my Kindle", "import my Kindle highlights", "read my Scribe notes", "catch tasks from my Kindle", or "log my reading". Requires the tempo-vault skill.
+description: Picks out what matters in Kindle and Kindle Scribe reading and handwritten notes — highlights, typed notes, pen marks, and Scribe notebook pages, read directly over USB (recommended) or from a folder of exported files, only the items new since the last sync. Recognises tasks, ideas and important things to record, and routes each one after the user confirms it in a dry-run list — tasks and ideas to the Inbox through tempo:// capture links, things to record to the journal on their own date, and drawn material pages as a picture. It does not copy notebook content over. Use when someone says "sync my Kindle", "import my Kindle highlights", "read my Scribe notes", "catch tasks from my Kindle", or "log my reading". Requires the tempo-vault skill.
 ---
 
 # Kindle and Scribe in Tempo
 
-Read **tempo-vault** first, then **tempo-day**. This skill reads what the person highlighted or
-hand-wrote on a Kindle or Kindle Scribe, merges duplicates, shows a dry-run list of only what is
-new, and writes only what they pick: journal entries in `days/YYYY-MM-DD.org`, each on the date of
-the item itself.
+Read **tempo-vault** first, then **tempo-day** and **tempo-capture**. This skill reads what the
+person highlighted or hand-wrote on a Kindle or Kindle Scribe, merges duplicates, and recognises
+what on each page matters: a **task**, an **idea**, or an **important thing to record**. It shows
+these items in a dry-run list and, once the person confirms them, routes each one to the Inbox or
+the journal, or keeps a drawn page as a picture. It never moves a notebook's content over as a
+whole.
 
 ## Where it goes in the vault
-- **The journal only.** Every item becomes a journal entry at the end of the `* Journal` section of
-  `days/YYYY-MM-DD.org`, on the item's own date. Never create Shelf notes or book pages.
-- Always the vault's Org format, never Markdown.
+- **Journal:** an important thing to record becomes a short journal entry at the end of the
+  `* Journal` section of `days/YYYY-MM-DD.org`, on the item's own date. Book highlights keep one
+  entry per book per day (Step 4).
+- **Inbox:** a task or an idea goes to the Inbox through a `tempo://` capture link, never by
+  editing `inbox.org`.
+- **Picture:** a drawn page kept as material goes into `media/YYYY/` and is linked under a short
+  journal entry.
+- Never create Shelf notes or book pages. Always the vault's Org format, never Markdown.
 - The sync state stays **outside** the vault, in `~/.config/tempo-kindle/state.json`.
 
 ## Step 0: connect the Kindle (direct cable recommended)
@@ -70,9 +77,9 @@ Notes pages, they do that on the Scribe itself so Whispersync stays intact).
   survive into recognized text: read diagram labels and checkbox state from the thumbnail images,
   and for multi-page checklists, charts or drawings ask for that notebook exported as PDF, page
   images or screenshots. Never guess illegible handwriting; mark unreadable words with `[?]` and
-  tell the person which entries have them. Notebooks with drawings only and no text are skipped.
-- **Dated pages:** a notebook whose pages carry their own dates is split into one entry per page
-  date.
+  tell the person which items have them. A page with drawings only and no text is offered as a
+  picture when the person wants it as material, otherwise skipped.
+- **Dated pages:** items on a page that carries its own date get that page's date.
 - **Highlights PDFs:** blocks like `Page NN | Highlight` with text; `Page NN | Note` is handwriting.
 
 ## Duplicates
@@ -102,34 +109,67 @@ Notes pages, they do that on the Scribe itself so Whispersync stays intact).
   appear once; skipping it marks it seen permanently.
 - **Every later run:** inspect only items new or changed since the last sync.
 
-## Step 2: dry-run list (always first)
-Always show a **dry-run diff list** of every book or Scribe notebook that has new items, before
-writing anything: its readable title, count of new unique items, date range, and the day files the
-entries would go to, marking days that have no file yet (**new day file**).
+## Step 2: recognise and classify
+Work through every new page and highlight, and pick out only the items that matter:
+- **task** — something to do;
+- **idea** — a thought to develop or keep for later;
+- **note** — an important thing to record.
+
+Give each item one short line in its own words — never the full text of the page. Also give it a
+topic tag (see Topic tags). A handwritten checkbox or a line starting with a verb is often a task,
+but confirm the kind from the meaning.
+
+Destinations:
+- **task** → the Inbox (or today's agenda, if the person wants it there);
+- **idea** → the Inbox;
+- **note** → the journal on its own date.
+
+A page that is mostly a nicely drawn note or diagram the person wants as **material** is kept as a
+**picture**, not transcribed. Pages with nothing actionable or important are skipped and not copied.
+
+**Book highlights:** keep them as in Step 4, one entry per book per day with the highlight text. A
+highlight that is really a task or an idea may be routed like a handwritten one instead.
+
+## Step 3: dry-run list (always first)
+Always show a **dry-run list** before writing anything, grouped by book or notebook (readable title,
+date). One line per item:
+```
+<n>. <kind: task | idea | note | picture> · <topic tag> · <destination: Inbox | journal YYYY-MM-DD | picture → journal YYYY-MM-DD> · <one-line text, or "picture">
+```
+Mark journal days that have no file yet (**new day file**). List skipped pages only as a count.
 
 Where the chat supports interactive multi-select checkboxes or stepped cards, present the list as a
 multi-select checklist (newest first, up to a handful of items per step) so the person can tick what
-to sync; otherwise show a numbered list.
+to keep; otherwise show a numbered list.
 
-The destination is always the journal on the item's own date, with tags `#kindle #book` or
-`#kindle #notebook`. Never write before the person picks. Items they do not pick are marked
+The person confirms or changes each item's kind, topic tag, destination and wording before anything
+is written. Never write before they answer. Items and pages they do not pick are marked
 seen-skipped in the state file.
 
-## Step 3: write the Journal
-Write only what the person picked, as Org entries.
+## Step 4: write what was confirmed
+
+### Journal
+- **Notes:** one short entry per recorded item, stamped with the item's own time:
+  ```org
+  - [2026-04-17 Fri 18:40] <Notebook title>: <one-line text> #kindle #notebook <topic tag>
+  ```
 - **Books:** one entry per book per day, stamped with the time of that day's first highlight:
   ```org
-  - [2026-04-17 Fri 17:02] <Book title> #kindle #book
+  - [2026-04-17 Fri 17:02] <Book title> #kindle #book <topic tag>
     > <highlight text> (p. 12)
     > <highlight text> (loc. 345)
   ```
   Give the page, or the location when there is no page.
-- **Notebooks:** one entry per notebook per page date, stamped with the page's (or file's) modified
-  time:
+- **Pictures:** a short entry with the picture link on its own line under it, indented two spaces:
   ```org
-  - [2026-04-17 Fri 18:40] <Notebook title> #kindle #notebook
-    <recognized text, line by line>
+  - [2026-04-17 Fri 18:40] <Notebook title>: <short description of the page> #kindle #notebook <topic tag>
+    [[file:../media/2026/2026-04-17-1840.png]]
   ```
+  Export the page image or thumbnail as PNG to `media/YYYY/YYYY-MM-DD-HHMM.png` (the entry's own
+  date and stamp time; the year of the entry's day), a new file only: if the name is taken, add
+  `-2`, `-3`. Make the year's folder when there is none. Never overwrite, rename or delete
+  anything in `media/`. If the picture's bytes cannot be written, add the entry without it and
+  tell the person to drop the picture onto the entry in Tempo — never a placeholder file.
 - **Stamp time:** imported items carry the clipping's "Added on" time (notebooks: the page or file
   modified time), never the time now. Keep the day-of-week abbreviation of the day file's date.
 - Lines under an entry are indented two spaces; tags go inline at the end of the first line.
@@ -141,14 +181,38 @@ Write only what the person picked, as Org entries.
 - Read the file again right before appending, add the new lines at the end of `* Journal`, and
   change nothing else — never rewrite the whole file from an older copy, never reorder or reformat.
 
-## Step 4: finish
-After writing, update the state file: every new item shown counts as seen — written or
+## Topic tags
+- Besides `#kindle #book` or `#kindle #notebook`, each item gets one broad topic tag for its
+  area (two only when it clearly belongs to two). On a journal entry it is appended at the end of
+  the first line; on an Inbox item it goes into the captured words.
+- Keep the set small — a handful of broad areas, not one tag per book or notebook. Decide from the
+  entry's content, not only its title.
+- Reuse tags and area names already in the vault before inventing: look at the tags used in the
+  journal and at the perspective names. Add a new tag only for a genuinely new topic.
+- Remember the chosen topic tags in the state file, so later syncs reuse the same set.
+- Propose the topic tag for each item in the dry-run list, so the person can change it before
+  anything is written.
+
+## Inbox and to-dos
+For each confirmed task or idea, give one capture link per item for the person to click (see
+**tempo-capture**):
+- Inbox: `[Add to Inbox](tempo://capture?text=<words>)`
+- Today's agenda, for a task the person wants there: `[Add to today](tempo://capture?text=<words>&pull=1)`
+
+Words are URL-encoded (space `%20`, `#` `%23`, `&` `%26`). Add the topic tag to the words, e.g.
+`call%20the%20bank%20%23health`. Open a link yourself only when the person asked you to. Never edit
+`inbox.org` by hand.
+
+## Step 5: finish
+After writing, update the state file: every new item and page shown counts as seen — written or
 seen-skipped. Then re-run the dry-run and confirm that everything now shows as skipped. Clean up any
 temporary copies pulled from the device. Say in a few lines what was written to which days, which
-new day files were made, and which words are marked `[?]`.
+links were given, which pictures were added, and which words are marked `[?]`.
 
 ## Never
-- Never dump all highlights or notebook lines into the Journal without the person's pick.
+- Never copy a handwritten notebook or page into the journal as a whole; record only the confirmed
+  items, each as one short line, or the page as a picture.
+- Never write anything that was not confirmed in the dry-run list.
 - Never create Shelf notes or book pages for Kindle items.
 - Never edit outcomes, the Inbox or lists; never rename, move or delete a vault file.
 - Never keep the sync state inside the vault, and never write to `media/` over an existing file.

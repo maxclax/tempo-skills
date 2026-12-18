@@ -14,7 +14,7 @@ breaking anything. Tempo sells no AI: you bring your own agent, your files stay 
 | [tempo-shelf](tempo-shelf/SKILL.md) | Your notes: PARA, Denote names and heads, links |
 | [tempo-delegate](tempo-delegate/SKILL.md) | Work your Delegate to AI, Buy and Sell lists: the best price for what you want to buy (and watching it), a listing for what you sell — never buys or pays |
 | [tempo-snow-season](tempo-snow-season/SKILL.md) | Snow season: ski and snowboard days by your lift pass: where to go by sun, open pistes and drive, the season from opening to closing, every resort visited — never buys a pass or books |
-| [tempo-kindle](tempo-kindle/SKILL.md) | Kindle and Kindle Scribe: new highlights, notes and handwritten pages into the Journal of an Org vault, each on its own date, only what you pick — never changes the Kindle |
+| [tempo-kindle](tempo-kindle/SKILL.md) | Kindle and Kindle Scribe: tasks and ideas from your new highlights and handwritten pages to the Inbox, what is worth keeping to the Journal of an Org vault, a drawing as a picture, only what you confirm — never changes the Kindle |
 
 ## Install
 

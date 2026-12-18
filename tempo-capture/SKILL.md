@@ -1,6 +1,6 @@
 ---
 name: tempo-capture
-description: Add things to Tempo and open its pages through the app itself, with tempo:// links — capture a to-do to the Inbox or straight into today, open today, a day, a week, the Friday Reflection, start or stop a focus session. Use when the user asks to add a task, remind them, capture an idea, plan something for today, open a Tempo page, or start a focus timer. Safer than editing files: Tempo writes the line itself. Requires the tempo-vault skill.
+description: Add things to Tempo and open its pages through the app itself, with tempo:// links — capture a to-do to the Inbox or straight into today, open today, a day, a week, the Friday Reflection, start or stop a focus session. Use when the user asks to add a task, remind them, capture an idea, plan something for today, open a Tempo page, or start a focus timer. Safer than editing files — Tempo writes the line itself. Requires the tempo-vault skill.
 ---
 
 # Capturing and opening through Tempo
