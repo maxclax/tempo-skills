@@ -20,7 +20,11 @@ whole.
   editing `inbox.org`.
 - **Picture:** a drawn page kept as material goes into `media/YYYY/` and is linked under a short
   journal entry.
-- Never create Shelf notes or book pages. Always the vault's Org format, never Markdown.
+- Never create Shelf notes or book pages. Only for a vault in Org: look at `"fileFormat"` in
+  `.tempo/config.json` first. When it is not `org`, write nothing: say that this skill works with Org
+  vaults only, and stop.
+- The vault's headings are in the person's language: wherever this skill says `* Journal`, use the
+  heading the day files have (`* Щоденник`, `* Diario`, `* Дневник`).
 - The sync state stays **outside** the vault, in `~/.config/tempo-kindle/state.json`.
 
 ## Step 0: connect the Kindle (direct cable recommended)
@@ -174,8 +178,8 @@ seen-skipped in the state file.
   modified time), never the time now. Keep the day-of-week abbreviation of the day file's date.
 - Lines under an entry are indented two spaces; tags go inline at the end of the first line.
 - **Missing day file:** create it only with Tempo's exact day template (title, `#+date`,
-  `#+type: day`, the TODO line, then `* Three Outcomes`, `* Pulled from Inbox`, `* Journal`), with
-  the entry in place of the example. Never create it when a `.YYYY-MM-DD.org.icloud` placeholder
+  `#+type: day`, the TODO line, then `* Three Outcomes`, `* Pulled from Inbox`, `* Journal`,
+  worded as in the vault's other day files), with the entry in place of the example. Never create it when a `.YYYY-MM-DD.org.icloud` placeholder
   sits beside it — tell the person instead.
 - A day file with no `* Journal` section: add that heading in its place in Tempo's section order.
 - Read the file again right before appending, add the new lines at the end of `* Journal`, and
